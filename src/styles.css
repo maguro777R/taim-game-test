@@ -1,0 +1,347 @@
+:root {
+  color: #f8f0d2;
+  background: #101820;
+  font-family: "Courier New", Courier, monospace;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(95, 130, 110, 0.22), transparent 28%),
+    linear-gradient(135deg, #101820 0%, #17242d 45%, #241d28 100%);
+}
+
+button {
+  border: 3px solid #f7d878;
+  background: #1d2b35;
+  color: #fff5cf;
+  font: 700 16px "Courier New", Courier, monospace;
+  letter-spacing: 0;
+  cursor: pointer;
+  min-height: 46px;
+  padding: 10px 18px;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.28), 0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+button:hover:not(:disabled),
+button:focus-visible:not(:disabled) {
+  background: #2f4856;
+  outline: 2px solid #ffeaa8;
+  outline-offset: 2px;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25), 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.appShell {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.gamePanel {
+  position: relative;
+  width: min(100%, 960px);
+  aspect-ratio: 16 / 9;
+  background: #0d1319;
+  border: 6px solid #f7d878;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.screenOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 14, 19, 0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  text-align: center;
+}
+
+.titleScreen {
+  background:
+    linear-gradient(rgba(11, 17, 24, 0.72), rgba(11, 17, 24, 0.9)),
+    repeating-linear-gradient(0deg, rgba(247, 216, 120, 0.1), rgba(247, 216, 120, 0.1) 2px, transparent 2px, transparent 7px);
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: #a9d7bd;
+  font-size: clamp(12px, 2vw, 16px);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 880px;
+  margin-bottom: 34px;
+  color: #ffe390;
+  font-size: clamp(36px, 8vw, 78px);
+  line-height: 0.95;
+  text-shadow: 0 5px 0 #613d3d, 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+h2 {
+  color: #ffe390;
+  font-size: clamp(26px, 5vw, 46px);
+}
+
+.titleActions,
+.battleControls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.topHud {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.topHud span {
+  padding: 10px 14px;
+  background: rgba(10, 15, 20, 0.72);
+  border: 2px solid #f7d878;
+  color: #fff5cf;
+}
+
+.topHud button {
+  pointer-events: auto;
+}
+
+.dpad {
+  position: absolute;
+  left: 22px;
+  bottom: 94px;
+  width: 168px;
+  height: 168px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.dpad button {
+  min-height: 0;
+  padding: 0;
+  font-size: 22px;
+  touch-action: manipulation;
+  background: rgba(29, 43, 53, 0.88);
+}
+
+.dpadUp {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.dpadLeft {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.dpadRight {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.dpadDown {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.battleControls {
+  position: absolute;
+  right: 28px;
+  bottom: 20px;
+  width: 330px;
+  justify-content: flex-end;
+}
+
+.battleControls button {
+  width: 148px;
+}
+
+.collectionScreen {
+  justify-content: flex-start;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.overlayHeader {
+  width: min(100%, 820px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.overlayHeader h2 {
+  margin-bottom: 0;
+}
+
+.collectionGrid {
+  width: min(100%, 820px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.creatureCard {
+  display: flex;
+  gap: 14px;
+  min-height: 134px;
+  padding: 14px;
+  background: #17242d;
+  border: 3px solid #f7d878;
+}
+
+.creatureCard h3 {
+  margin-bottom: 6px;
+  color: #ffe390;
+  font-size: 20px;
+}
+
+.creatureCard p {
+  margin-bottom: 3px;
+}
+
+.sigil {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border: 3px solid #f8f0d2;
+  clip-path: polygon(50% 0, 88% 18%, 100% 58%, 68% 100%, 28% 100%, 0 58%, 12% 18%);
+}
+
+.sigilEmber {
+  background: #e8634d;
+}
+
+.sigilTidal {
+  background: #3d9bd6;
+}
+
+.sigilVerdant {
+  background: #4fb36a;
+}
+
+.sigilStatic {
+  background: #f6dc4f;
+}
+
+.sigilGranite {
+  background: #8b8174;
+}
+
+.sigilBreeze {
+  background: #88bde8;
+}
+
+.compactOverlay {
+  gap: 14px;
+}
+
+.statusBox {
+  width: min(100%, 360px);
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  background: #17242d;
+  border: 3px solid #f7d878;
+}
+
+@media (max-width: 720px) {
+  .appShell {
+    align-items: flex-start;
+    padding: 8px;
+  }
+
+  .gamePanel {
+    border-width: 4px;
+  }
+
+  .topHud {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+  }
+
+  .topHud span {
+    max-width: 72%;
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  .dpad {
+    left: 12px;
+    bottom: 74px;
+    width: 126px;
+    height: 126px;
+  }
+
+  .battleControls {
+    right: 10px;
+    bottom: 8px;
+    width: 220px;
+    gap: 8px;
+  }
+
+  .battleControls button {
+    width: 100px;
+    min-height: 38px;
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .collectionGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .creatureCard {
+    min-height: 116px;
+  }
+}
